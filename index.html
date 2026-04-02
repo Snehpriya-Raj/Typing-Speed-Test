@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Typing Speed Test</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-r from-gray-800 to-cyan-500 flex items-center justify-center min-h-screen">
+
+<div class="bg-white shadow-xl rounded-2xl p-40 w-[90%] text-center ">
+  
+  <h1 class="text-2xl font-bold -mt-20">Typing Speed Test ⌨️</h1>
+
+  <p id="text" class="mb-4 text-gray-700"></p>
+
+  <textarea id="input" placeholder="Start typing here..." class="w-full p-20 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+  ></textarea>
+
+  <div class="flex justify-between mt-4 text-sm">
+    <p>⏳ Time: <span id="time">60</span>s</p>
+    <p>⚡ WPM: <span id="wpm">0</span></p>
+    <p>🎯 Accuracy: <span id="accuracy">0</span>%</p>
+  </div>
+
+  <button 
+    onclick="startTest()" 
+    class="mt-5 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition"
+  >
+    Start Test
+  </button>
+
+</div>
+
+<script>
+const textDisplay = document.getElementById("text");
+const input = document.getElementById("input");
+const timeDisplay = document.getElementById("time");
+const wpmDisplay = document.getElementById("wpm");
+const accuracyDisplay = document.getElementById("accuracy");
+
+let timer = 60;
+let interval;
+let text = "";
+
+const sentences = [
+  "JavaScript is a powerful programming language.",
+  "Typing speed improves with regular practice.",
+  "Frontend development is fun and creative.",
+  "Consistency is the key to success.",
+  "Practice makes a person perfect."
+];
+
+function startTest() {
+  clearInterval(interval);
+  timer = 60;
+  input.value = "";
+  input.disabled = false;
+  input.focus();
+
+  text = sentences[Math.floor(Math.random() * sentences.length)];
+  textDisplay.innerText = text;
+
+  interval = setInterval(() => {
+    timer--;
+    timeDisplay.innerText = timer;
+
+    if (timer === 0) {
+      clearInterval(interval);
+      endTest();
+    }
+  }, 1000);
+}
+
+input.addEventListener("input", () => {
+  let typedText = input.value;
+
+  let timeTaken = (60 - timer) / 60;
+  let words = typedText.trim().split(" ").filter(w => w !== "").length;
+  let wpm = Math.round(words / timeTaken) || 0;
+
+  let correctChars = 0;
+  for (let i = 0; i < typedText.length; i++) {
+    if (typedText[i] === text[i]) {
+      correctChars++;
+    }
+  }
+
+  let accuracy = Math.round((correctChars / text.length) * 100) || 0;
+
+  wpmDisplay.innerText = wpm;
+  accuracyDisplay.innerText = accuracy;
+});
+function endTest() {
+  input.disabled = true;
+  alert("Test Completed!");
+}
+</script>
+
+</body>
